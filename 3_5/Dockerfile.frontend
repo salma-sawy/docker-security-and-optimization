@@ -1,0 +1,29 @@
+FROM ubuntu:24.04
+
+WORKDIR /react-app
+
+RUN apt update && apt install -y curl
+
+RUN curl -sL https://deb.nodesource.com/setup_16.x | bash
+
+RUN apt install -y nodejs
+
+COPY code/example-frontend/package*.json .
+
+RUN npm install
+
+COPY code/example-frontend .
+
+RUN npm run build
+
+RUN npm install -g serve
+
+EXPOSE 5001
+
+RUN useradd -m appuser
+
+RUN chown -R appuser:appuser /react-app/build
+
+USER appuser
+
+CMD ["serve", "-s", "-l", "5001", "build"]

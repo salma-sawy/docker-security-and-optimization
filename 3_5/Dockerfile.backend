@@ -1,0 +1,17 @@
+FROM golang:1.16
+
+WORKDIR /go-app
+
+COPY code/example-backend .
+
+RUN go build
+
+EXPOSE 8080
+
+RUN useradd -m appuser
+
+RUN chown -R appuser:appuser /go-app/server
+
+USER appuser
+
+CMD ["./server"]
