@@ -1,0 +1,18 @@
+FROM golang:1.16
+
+WORKDIR /go-app
+
+COPY code/example-backend .
+
+RUN go build \
+&& useradd -m appuser\
+&& chown -R appuser:appuser /go-app/server \
+&& find . -maxdepth 1 -type f ! -name 'server' -delete
+
+ENV REQUEST_ORIGIN=http://localhost:5001
+
+EXPOSE 8080
+
+USER appuser
+
+CMD ["./server"]
